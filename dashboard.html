@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reforge | Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen p-8">
+
+  <!-- Header -->
+  <div class="text-center mb-10">
+    <h1 class="text-3xl font-bold">Reforge</h1>
+    <p class="text-gray-400 mt-1">Train smarter. Prevent injuries.</p>
+  </div>
+
+  <p class="text-gray-400 mb-6">
+    Based on today's readiness analysis
+  </p>
+
+  <!-- MAIN GRID -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+
+    <!-- Injury Risk Card -->
+    <div class="bg-gray-800 rounded-xl p-6 flex flex-col justify-between min-h-[220px]">
+      <div>
+        <h2 class="text-lg font-semibold mb-1">Injury Risk Level</h2>
+        <p class="text-sm text-gray-400 mb-4">
+          Calculated using recovery and load signals
+        </p>
+
+        <p id="riskText" class="text-4xl font-bold"></p>
+        <p id="scoreText" class="text-sm text-gray-400 mt-2"></p>
+      </div>
+    </div>
+
+    <!-- Recommendation Card -->
+    <div class="bg-gray-800 rounded-xl p-6 flex flex-col justify-between min-h-[220px]">
+      <div>
+        <h2 class="text-lg font-semibold mb-4">Today's Recommendation</h2>
+        <p id="recommendation" class="text-gray-300"></p>
+      </div>
+    </div>
+
+    <!-- GymBuddy AI Card -->
+    <div class="bg-gray-800 rounded-xl p-6 flex flex-col justify-between min-h-[220px]">
+      <div>
+        <h2 class="text-lg font-semibold mb-4">GymBuddy AI</h2>
+        <p id="coach" class="text-gray-300 italic"></p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TODAY'S FOCUS -->
+  <div class="bg-gray-800 rounded-xl p-6 mt-6 max-w-md">
+    <h2 class="text-lg font-semibold mb-2">Today’s Focus</h2>
+    <p id="focusText" class="text-gray-300 font-medium"></p>
+  </div>
+
+  <div class="mt-6">
+  <button
+    onclick="goBack()"
+    class="bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded font-semibold">
+    Re-check Readiness
+  </button>
+  </div>
+
+
+  <!-- SCRIPT -->
+  <script>
+    const risk = localStorage.getItem("risk");
+    const message = localStorage.getItem("message");
+    const score = Number(localStorage.getItem("score"));
+
+    const riskText = document.getElementById("riskText");
+    const scoreText = document.getElementById("scoreText");
+    const recommendation = document.getElementById("recommendation");
+    const coach = document.getElementById("coach");
+    const focusText = document.getElementById("focusText");
+
+    if (!risk) {
+      riskText.textContent = "No Data";
+      recommendation.textContent = "Please complete the readiness check first.";
+      coach.textContent = "Go back and analyze your readiness.";
+      focusText.textContent = "—";
+    } else {
+      riskText.textContent = risk;
+      scoreText.textContent = `Readiness Score: ${score}/100`;
+      recommendation.textContent = message;
+
+      if (risk === "High") {
+        riskText.classList.add("text-red-400");
+        coach.textContent =
+          "Your body needs recovery today. Ignoring rest may cause injury.";
+        focusText.textContent = "🧘 Recovery, mobility, and rest";
+      } 
+      else if (risk === "Medium") {
+        riskText.classList.add("text-yellow-400");
+        coach.textContent =
+          "Train smart today. Reduce load and focus on form.";
+        focusText.textContent = "⚖️ Light training with strict form";
+      } 
+      else {
+        riskText.classList.add("text-green-400");
+        coach.textContent =
+          "You’re ready to perform. Train with intensity and control.";
+        focusText.textContent = "🔥 Strength and performance training";
+      }
+    }
+    function goBack() {
+        window.location.href = "index.html";
+    }
+
+  </script>
+<p class="text-xs text-gray-500 mt-10">
+  Disclaimer: Reforge provides fitness guidance based on self-reported data.
+  It is not a medical diagnosis tool.
+</p>
+
+</body>
+</html>
